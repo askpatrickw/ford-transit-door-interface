@@ -1,0 +1,43 @@
+schema: spec-driven
+
+context: |
+  Ford Transit Door Interface - A hardware integration project that provides a smart interface for Ford Transit vans to monitor door states and control door locks through Home Assistant. Uses ESPHome firmware on a Shelly Plus RGBW PM device to bridge automotive systems with home automation.
+  
+  Tech stack: ESPHome (ESP-IDF framework), ESP32 microcontroller, YAML configuration, Home Assistant integration, Wi-Fi connectivity. Target hardware: Shelly Plus RGBW PM connected to Ford Transit's 43-pin High Spec Connector.
+  
+  Architecture: Single-purpose IoT device using configuration-as-code approach. Hardware abstraction through ESPHome with event-driven GPIO sensors (4 binary door sensors, 2 momentary switches for lock/unlock). All device behavior defined in transit-door-interface.yaml configuration file.
+  
+  Key conventions: Pin assignments follow specific GPIO mapping (GPIO36-39 for doors, GPIO25-26 for lock outputs), 500ms momentary lock/unlock pulses, 10ms debounce filters on door sensors, diagnostic logging for state changes, Wi-Fi fallback AP for configuration.
+
+rules:
+  proposal:
+    - Include hardware compatibility considerations for Ford Transit model years and regions
+    - Address potential automotive electrical safety concerns and disclaimers
+    - Consider impact on van battery drain and power management strategies
+    - Reference specific pin assignments from 43-pin High Spec Connector documentation
+    - Include testing approach for door states and lock/unlock functionality
+  
+  specs:
+    - Use ESPHome YAML configuration syntax for technical specifications
+    - Specify exact GPIO pin assignments and electrical characteristics
+    - Include timing requirements (debounce delays, momentary switch durations)
+    - Reference Home Assistant device classes and entity configurations
+    - Document Wi-Fi connectivity requirements and fallback scenarios
+    - Address automotive wiring harness integration points
+  
+  design:
+    - Include electrical schematic diagrams showing ESP32 GPIO connections
+    - Specify power requirements and battery impact considerations  
+    - Address automotive environment concerns (temperature, vibration, EMI)
+    - Document ESPHome compilation and OTA update procedures
+    - Include Home Assistant integration architecture diagrams
+    - Reference Ford Transit connector pinouts and wiring specifications
+  
+  tasks:
+    - Break hardware installation into distinct phases (bench testing, vehicle integration)
+    - Include ESPHome configuration validation and compilation steps
+    - Specify testing procedures for each door sensor and lock function
+    - Address power source decisions (vehicle vs house battery)
+    - Include Wi-Fi setup and Home Assistant adoption procedures
+    - Reference specific tools required (UART adapter, wire strippers, multimeter)
+    - Document rollback procedures for automotive modifications
